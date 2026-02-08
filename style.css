@@ -1,0 +1,176 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: white;
+  padding: 20px;
+}
+
+.container {
+  text-align: center;
+}
+
+.title {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  font-weight: bold;
+  background: linear-gradient(90deg, #38bdf8, #22c55e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.timer {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: conic-gradient(#38bdf8 0deg, #1e293b 0deg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin: 2rem auto;
+  box-shadow: 0 10px 40px rgba(56, 189, 248, 0.3);
+  transition: all 0.3s ease;
+}
+
+.timer::after {
+  content: "";
+  width: 230px;
+  height: 230px;
+  background: #0f172a;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.text {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.days-number {
+  font-size: 4rem;
+  font-weight: bold;
+  color: #38bdf8;
+  line-height: 1;
+  margin: 0.5rem 0;
+  text-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+}
+
+.days-label {
+  font-size: 1.3rem;
+  color: #94a3b8;
+  margin-top: 0.3rem;
+}
+
+.motivation {
+  max-width: 500px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: rgba(30, 41, 59, 0.6);
+  border-radius: 15px;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  font-size: 1.2rem;
+  line-height: 1.8;
+  text-align: center;
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 1s ease-in;
+}
+
+.progress-info {
+  margin-top: 1rem;
+  font-size: 1rem;
+  color: #94a3b8;
+}
+
+.progress-bar {
+  width: 300px;
+  height: 8px;
+  background: #1e293b;
+  border-radius: 10px;
+  margin: 1rem auto;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #22c55e);
+  border-radius: 10px;
+  transition: width 1s ease;
+  width: 0%;
+}
+
+.emoji {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.timer:hover {
+  animation: pulse 2s infinite;
+}
+
+@media (max-width: 600px) {
+  .title {
+    font-size: 1.5rem;
+  }
+  
+  .timer {
+    width: 220px;
+    height: 220px;
+  }
+  
+  .timer::after {
+    width: 180px;
+    height: 180px;
+  }
+  
+  .days-number {
+    font-size: 3rem;
+  }
+  
+  .motivation {
+    font-size: 1rem;
+    padding: 1rem;
+    max-width: 90%;
+  }
+  
+  .progress-bar {
+    width: 90%;
+  }
+}
