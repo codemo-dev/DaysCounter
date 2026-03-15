@@ -73,7 +73,7 @@ function updateTimer() {
 }
 
 // تحديث كل ثانية
-setInterval(updateTimer, 1000);
+setInterval(updateTimer, 5000);
 updateTimer();
 
 // تغيير العبارة التحفيزية كل 10 ثواني
